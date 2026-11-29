@@ -3,7 +3,7 @@
 {% block title %}NIST CSF rapportage {{ vandaag.strftime('%d-%m-%Y') }}{% endblock %}
 {% block content %}
 <div class="geen-print acties rapport-knoppen">
-  <a class="terug" href="{{ url_for('nist.overzicht') }}">← NIST-overzicht</a>
+  <a class="terug" href="{{ url_for('nist.overzicht') }}">NIST-overzicht</a>
   <button class="knop primair" onclick="window.print()">Afdrukken / opslaan als PDF</button>
   <a class="knop" href="{{ url_for('nist.export') }}">Excel-export</a>
 </div>

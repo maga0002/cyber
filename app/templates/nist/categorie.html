@@ -2,7 +2,7 @@
 {% from "nist/_macros.html" import scorebalk, actietabel, niveau_label, bewijslink with context %}
 {% block title %}{{ c.code }} {{ c.naam }} · NIST CSF{% endblock %}
 {% block content %}
-<a class="terug" href="{{ url_for('nist.functie', code=c.functie.code) }}">← {{ c.functie.code }} {{ c.functie.naam }}</a>
+<a class="terug" href="{{ url_for('nist.functie', code=c.functie.code) }}">{{ c.functie.code }} {{ c.functie.naam }}</a>
 <section class="hero">
   <div>
     <h1><span class="code groot">{{ c.code }}</span> {{ c.naam }} <span class="en">{{ c.naam_en }}</span></h1>

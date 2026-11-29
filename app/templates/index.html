@@ -29,7 +29,7 @@
         </div>
         <h2><a href="{{ url_for('main.nieuws_detail', post_id=post.id) }}">{{ post.title }}</a></h2>
         <div class="tekst ingekort">{{ post.body|alinea }}</div>
-        <a class="lees" href="{{ url_for('main.nieuws_detail', post_id=post.id) }}">Lees verder →</a>
+        <a class="lees" href="{{ url_for('main.nieuws_detail', post_id=post.id) }}">Lees verder</a>
       </article>
     {% else %}
       <div class="kaart leeg">
@@ -58,7 +58,7 @@
       {% endfor %}
       </ul>
       <p class="klein">{{ nist_ov.acties.open }} open acties{% if nist_ov.acties.te_laat %}, <strong>{{ nist_ov.acties.te_laat }} te laat</strong>{% endif %}</p>
-      <a class="lees" href="{{ url_for('nist.overzicht') }}">Naar NIST-overzicht →</a>
+      <a class="lees" href="{{ url_for('nist.overzicht') }}">Naar NIST-overzicht</a>
     </div>
     {% endif %}
     <div class="kaart">
@@ -73,7 +73,7 @@
       {% else %}
         <p class="klein">Nog geen dashboards.</p>
       {% endif %}
-      <a class="lees" href="{{ url_for('main.dashboards') }}">Alle dashboards →</a>
+      <a class="lees" href="{{ url_for('main.dashboards') }}">Alle dashboards</a>
     </div>
   </aside>
 </div>

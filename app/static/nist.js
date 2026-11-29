@@ -1,6 +1,6 @@
 (function () {
   const donker = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const tekst = donker ? "#cbd5e1" : "#334155";
+  const tekst = donker ? "#d6cfc8" : "#333333";
   const raster = donker ? "rgba(255,255,255,.1)" : "rgba(0,0,0,.08)";
 
   function alfa(hex, a) {
@@ -21,7 +21,7 @@
       if (cfg.type === "line") {
         return Object.assign(basis, { borderWidth: d.dik ? 3 : 1.5, pointRadius: d.dik ? 4 : 2, tension: 0.2 });
       }
-      return Object.assign(basis, { borderRadius: 4, borderWidth: 0 });
+      return Object.assign(basis, { borderRadius: 0, borderWidth: 0 });
     });
 
     const schaal = { min: 0, max: 5, ticks: { stepSize: 1, color: tekst }, grid: { color: raster } };

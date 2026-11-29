@@ -2,13 +2,14 @@
   // Herkenbare statuswaarden krijgen een vaste kleur (stoplicht).
   // Per groep meerdere tinten, zodat bijv. "Deels" en "Gepland" niet dezelfde kleur krijgen.
   const STATUS = [
-    { tinten: ["#1f9d55", "#4ec27f", "#137a40"], woorden: ["gereed", "voldoet", "groen", "ok", "afgerond", "compliant", "laag", "geïmplementeerd", "geimplementeerd", "done", "actief", "opgelost", "gemeld"] },
-    { tinten: ["#e3a008", "#f2c14e", "#b97d00", "#f59e0b"], woorden: ["deels", "gedeeltelijk", "in uitvoering", "oranje", "bezig", "midden", "middel", "gemiddeld", "partial", "in progress", "gepland", "in behandeling", "risico geaccepteerd", "genegeerd"] },
-    { tinten: ["#d64545", "#ef7b7b", "#a92f2f"], woorden: ["open", "niet", "rood", "hoog", "kritiek", "non-compliant", "ontbreekt", "te laat", "achterstand", "geklikt"] },
+    { tinten: ["#39870C", "#6BAA3F", "#275937"], woorden: ["gereed", "voldoet", "groen", "ok", "afgerond", "compliant", "laag", "geïmplementeerd", "geimplementeerd", "done", "actief", "opgelost", "gemeld"] },
+    { tinten: ["#FFB612", "#F9D35A", "#D99400", "#FFCB4D"], woorden: ["deels", "gedeeltelijk", "in uitvoering", "oranje", "bezig", "midden", "middel", "gemiddeld", "partial", "in progress", "gepland", "in behandeling", "risico geaccepteerd", "genegeerd"] },
+    { tinten: ["#D52B1E", "#E7766D", "#A31F15"], woorden: ["open", "niet", "rood", "hoog", "kritiek", "non-compliant", "ontbreekt", "te laat", "achterstand", "geklikt"] },
   ];
-  const PALET = ["#2563eb", "#7c3aed", "#0891b2", "#db2777", "#65a30d", "#ea580c", "#4f46e5", "#0d9488", "#9333ea", "#ca8a04"];
+  // Rijkshuisstijl-kleuren, zonder blauw
+  const PALET = ["#E17000", "#42145F", "#A90061", "#94710A", "#275937", "#673327", "#CA005D", "#777C00", "#F092CD", "#76D2B6"];
 
-  const VAST = { kritiek: "#8f1d1d", critical: "#8f1d1d" };
+  const VAST = { kritiek: "#8B1A12", critical: "#8B1A12" };
 
   function isStatus(label) {
     const l = String(label).toLowerCase().trim();
@@ -28,7 +29,7 @@
   }
 
   const donker = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const tekstKleur = donker ? "#cbd5e1" : "#334155";
+  const tekstKleur = donker ? "#d6cfc8" : "#333333";
   const rasterKleur = donker ? "rgba(255,255,255,.08)" : "rgba(0,0,0,.06)";
 
   document.querySelectorAll("canvas[data-grafiek]").forEach((canvas) => {
@@ -36,14 +37,14 @@
     // Tijdreeksen (datum per maand) in één kleur; anders status- of paletkleuren
     // Balken zonder statuswaarden (systemen, afdelingen, maanden) in één kleur
     const eenKleur = cfg.tijd || (cfg.type === "bar" && !cfg.labels.some(isStatus));
-    const kleuren = eenKleur ? cfg.labels.map(() => "#2563eb") : kleurenVoor(cfg.labels);
+    const kleuren = eenKleur ? cfg.labels.map(() => "#E17000") : kleurenVoor(cfg.labels);
     const filterUrl = canvas.dataset.filterUrl;
     // Lange labels: horizontale balken zijn beter leesbaar
     const horizontaal = cfg.type === "bar" && !cfg.tijd && cfg.labels.some((l) => String(l).length > 14);
     if (horizontaal) canvas.parentElement.style.height = Math.max(220, cfg.labels.length * 26 + 40) + "px";
     new Chart(canvas, {
       type: cfg.type,
-      data: { labels: cfg.labels, datasets: [{ data: cfg.waarden, backgroundColor: kleuren, borderWidth: cfg.type === "doughnut" ? 2 : 0, borderColor: donker ? "#1e293b" : "#fff", borderRadius: cfg.type === "bar" ? 4 : 0 }] },
+      data: { labels: cfg.labels, datasets: [{ data: cfg.waarden, backgroundColor: kleuren, borderWidth: cfg.type === "doughnut" ? 2 : 0, borderColor: donker ? "#1d1a17" : "#fff", borderRadius: 0 }] },
       options: {
         responsive: true,
         maintainAspectRatio: false,

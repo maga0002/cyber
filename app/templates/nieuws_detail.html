@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ post.title }} · {{ app_naam }}{% endblock %}
 {% block content %}
-<a class="terug" href="{{ url_for('main.index') }}">← Terug naar nieuws</a>
+<a class="terug" href="{{ url_for('main.index') }}">Terug naar nieuws</a>
 <article class="kaart bericht los">
   <div class="meta">
     <span class="label cat-{{ post.category|lower }}">{{ post.category }}</span>

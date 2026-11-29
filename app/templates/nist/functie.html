@@ -2,7 +2,7 @@
 {% from "nist/_macros.html" import scorebalk, actietabel with context %}
 {% block title %}{{ f.code }} {{ f.naam }} · NIST CSF{% endblock %}
 {% block content %}
-<a class="terug" href="{{ url_for('nist.overzicht') }}">← NIST-overzicht</a>
+<a class="terug" href="{{ url_for('nist.overzicht') }}">NIST-overzicht</a>
 {% set s = ov.per_functie[f.code] %}
 <section class="hero">
   <div>

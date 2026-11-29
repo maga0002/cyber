@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Bewijsstuk · {{ s.code }}{% endblock %}
 {% block content %}
-<a class="terug" href="{{ url_for('nist.categorie', code=s.categorie.code) }}#{{ s.code }}">← {{ s.categorie.code }} {{ s.categorie.naam }}</a>
+<a class="terug" href="{{ url_for('nist.categorie', code=s.categorie.code) }}#{{ s.code }}">{{ s.categorie.code }} {{ s.categorie.naam }}</a>
 <h1>{{ 'Bewijsstuk bewerken' if b.id else 'Bewijsstuk toevoegen' }}</h1>
 <p class="sub"><span class="code">{{ s.code }}</span> {{ s.omschrijving }}</p>
 

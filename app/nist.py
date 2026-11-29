@@ -118,7 +118,8 @@ def overzicht() -> dict:
     }
 
 
-FUNCTIE_KLEUREN = {"GV": "#475569", "ID": "#2563eb", "PR": "#7c3aed", "DE": "#0891b2", "RS": "#db2777", "RC": "#4f46e5"}
+# Rijkshuisstijl-kleuren zonder blauw; gelijk aan de functielabels in style.css
+FUNCTIE_KLEUREN = {"GV": "#673327", "ID": "#42145F", "PR": "#A90061", "DE": "#94710A", "RS": "#275937", "RC": "#5C6100"}
 
 
 def radar_grafiek(ov: dict) -> dict:
@@ -126,14 +127,14 @@ def radar_grafiek(ov: dict) -> dict:
         "type": "radar",
         "labels": [f.naam for f in ov["functies"]],
         "datasets": [
-            {"label": "Huidig", "data": [ov["per_functie"][f.code]["huidig"] for f in ov["functies"]], "kleur": "#2563eb"},
-            {"label": "Doel", "data": [ov["per_functie"][f.code]["doel"] for f in ov["functies"]], "kleur": "#94a3b8", "stippel": True},
+            {"label": "Huidig", "data": [ov["per_functie"][f.code]["huidig"] for f in ov["functies"]], "kleur": "#E17000"},
+            {"label": "Doel", "data": [ov["per_functie"][f.code]["doel"] for f in ov["functies"]], "kleur": "#8c8c8c", "stippel": True},
         ],
     }
 
 
 def trend_grafiek(ov: dict, metingen) -> dict:
-    datasets = [{"label": "Totaal", "data": [m.totaal for m in metingen], "kleur": "#0b1f44", "dik": True}]
+    datasets = [{"label": "Totaal", "data": [m.totaal for m in metingen], "kleur": "#E17000", "dik": True}]
     for f in ov["functies"]:
         datasets.append({"label": f.naam, "data": [m.data.get("functies", {}).get(f.code) for m in metingen],
                          "kleur": FUNCTIE_KLEUREN.get(f.code, "#999")})
@@ -146,8 +147,8 @@ def categorie_grafiek(f, ov: dict) -> dict:
         "labels": [c.code for c in f.categorieen],
         "titels": [c.naam for c in f.categorieen],
         "datasets": [
-            {"label": "Huidig", "data": [ov["per_categorie"][c.code]["huidig"] for c in f.categorieen], "kleur": "#2563eb"},
-            {"label": "Doel", "data": [ov["per_categorie"][c.code]["doel"] for c in f.categorieen], "kleur": "#cbd5e1"},
+            {"label": "Huidig", "data": [ov["per_categorie"][c.code]["huidig"] for c in f.categorieen], "kleur": "#E17000"},
+            {"label": "Doel", "data": [ov["per_categorie"][c.code]["doel"] for c in f.categorieen], "kleur": "#d9d9d9"},
         ],
     }
 

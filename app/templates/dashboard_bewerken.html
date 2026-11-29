@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<a class="terug" href="{{ url_for('main.dashboard_detail', ds_id=ds.id) }}">← Terug naar dashboard</a>
+<a class="terug" href="{{ url_for('main.dashboard_detail', ds_id=ds.id) }}">Terug naar dashboard</a>
 <h1>Dashboard bewerken</h1>
 <form method="post" enctype="multipart/form-data" class="kaart formulier">
   <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
