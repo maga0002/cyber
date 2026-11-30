@@ -1,0 +1,8 @@
+{
+  "name": "huisstijl",
+  "version": "1.0.0",
+  "description": "Oranje huisstijl van de Cyberweerbaarheid Monitor (naar voorbeeld van de Rijkshuisstijl, #E17000): design tokens, componenten en een WCAG AA-contrastcontrole om toe te passen op nieuwe en bestaande webprojecten.",
+  "author": { "name": "maga0002" },
+  "repository": "https://github.com/maga0002/cyber",
+  "keywords": ["huisstijl", "design tokens", "css", "toegankelijkheid", "wcag"]
+}

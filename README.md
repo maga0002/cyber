@@ -9,6 +9,21 @@ Webapplicatie om de cyberweerbaarheid van de organisatie te monitoren en te comm
 
 Bezoekers kunnen alles lezen; alleen ingelogde beheerders kunnen plaatsen, importeren, bewerken en verwijderen.
 
+## Huisstijl als Claude-skill
+
+De huisstijl van deze app staat als herbruikbare skill in `plugins/huisstijl/` (design tokens, componenten en een WCAG AA-contrastcontrole). Deze repository is ook een Claude Code-pluginmarketplace, zodat je de skill op elk apparaat met één commando installeert.
+
+**Claude Code** (op elk apparaat één keer):
+
+```
+/plugin marketplace add maga0002/cyber
+/plugin install huisstijl@cyber
+```
+
+Bijwerken na een wijziging aan de skill: `/plugin marketplace update cyber`, daarna Claude Code herstarten.
+
+**Claude-apps** (claude.ai, desktop, mobiel): pak de map `plugins/huisstijl/skills/huisstijl/` in als zip en upload die bij *Instellingen → Mogelijkheden → Skills*. Daarna is de skill in alle Claude-apps onder je account beschikbaar.
+
 ## Snel starten op je eigen computer
 
 1. Installeer **Python 3.11 of nieuwer** via https://www.python.org/downloads/ (Windows: vink *Add python.exe to PATH* aan).
