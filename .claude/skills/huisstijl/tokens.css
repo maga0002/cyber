@@ -1,0 +1,183 @@
+/* =============================================================================
+   Huisstijl – design tokens
+   Bron: app/static/style.css, app/static/grafieken.js, app/static/nist.js en
+   app/nist.py van de Cyberweerbaarheid Monitor (stand: commit ec9ad27).
+
+   Opbouw naar voorbeeld van de Rijkshuisstijl (wit kopvlak met verticaal lint,
+   gekleurde menubalk, strakke vormen), met oranje #E17000 in plaats van blauw.
+
+   Gebruik: neem dit bestand als EERSTE stylesheet op en gebruik in alle andere
+   CSS uitsluitend var(--…). Geen hardgecodeerde kleuren.
+   ============================================================================= */
+
+:root {
+  /* ---------------------------------------------------------------- merkkleuren */
+  --merk: #E17000;            /* oranje van het lint: lint, menubalk, primaire knop, voettekst, accentstrepen */
+  --merk-donker: #E17000;     /* alias van --merk (menubalk, bewijs-icoon) */
+  --merk-hover: #C86400;      /* aanwijzen / actief menu-item / primaire knop :hover */
+  --merk-diep: #E17000;       /* achtergrond voettekst */
+  --merk-licht: #FDF0E3;      /* lichte tint: vastgezet bericht, labels, hover in tabellen en chips */
+  --merk-rand: #F2C796;       /* lichte rand in merkkleur (gereserveerd) */
+  --link: #B35900;            /* tekstlinks: donkerder oranje, 4,83:1 op wit */
+
+  /* ---------------------------------------------------------------- neutraal */
+  --bg: #ffffff;              /* paginaachtergrond */
+  --vlak: #F3F3F3;            /* grijze vlakken: zijkolom, kerncijfers */
+  --kaart: #ffffff;           /* kaartachtergrond */
+  --tekst: #1a1a1a;           /* hoofdtekst, 17,4:1 op wit */
+  --tekst-op-merk: #ffffff;   /* tekst op --merk: ALLEEN met --fs-op-merk en --fw-vet (3,22:1) */
+  --tekst-donker-op-merk: #1a1a1a; /* kleine tekst op --merk (5,40:1), bv. actieve chip */
+  --zacht: #5c5c5c;           /* secundaire tekst, hints, datums, 6,69:1 op wit */
+  --rand: #d9d9d9;            /* scheidingslijnen en kaartranden (decoratief) */
+  --veld-rand: #8c8c8c;       /* rand van invoervelden, 3,36:1 (UI-component ≥ 3:1) */
+  --wit-transparant: rgba(255, 255, 255, .5); /* scheidingslijn in de voettekst */
+
+  /* ---------------------------------------------------------------- afgeleid (semantisch) */
+  --primair: var(--merk-donker);
+  --primair-tekst: #ffffff;
+  --accent-bg: var(--merk-licht);
+  --kop: var(--merk-donker);
+
+  /* ---------------------------------------------------------------- meldingen en feedback */
+  --gevaar: #c0392b;          /* gevaarlijke acties (verwijderen), 5,44:1 op wit */
+  --ok-bg: #e5f1dd;    --ok-tekst: #275937;    /* 6,99:1 */
+  --fout-bg: #fbe5e3;  --fout-tekst: #8b1a12;  /* 7,73:1 */
+  --info-bg: var(--merk-licht); --info-tekst: #1a1a1a;
+  --waarschuwing-bg: #fff3cc; --waarschuwing-tekst: #6b4b00; /* label 'Waarschuwing', 7,20:1 */
+
+  /* ---------------------------------------------------------------- statuskleuren (Rijkshuisstijl) */
+  --groen: #39870C;           /* op/boven doel, gereed. Wit erop: 4,52:1 */
+  --oranje: #FFB612;          /* max. 1 onder doel, in uitvoering (donkergeel). Alleen DONKERE tekst erop (9,91:1) */
+  --rood: #D52B1E;            /* > 1 onder doel, te laat, open. Wit erop: 5,01:1 */
+  --rood-diep: #8B1A12;       /* 'Kritiek' in grafieken */
+  --grijs: #d9d9d9;           /* niet beoordeeld */
+  --st-open-bg: #fde8e8;          --st-open-tekst: #9b1c1c;          /* 6,94:1 */
+  --st-uitvoering-bg: #fef3c7;    --st-uitvoering-tekst: #92400e;    /* 6,37:1 */
+  --prio-middel: #b45309;         /* prioriteit 'Middel', 5,02:1 */
+
+  /* ---------------------------------------------------------------- categoriekleuren (Rijkshuisstijl, zonder blauw) */
+  /* functielabels NIST; wit erop haalt overal ≥ 4,5:1 */
+  --f-gv: #673327;  /* donkerbruin */
+  --f-id: #42145F;  /* violet */
+  --f-pr: #A90061;  /* paars/robijn */
+  --f-de: #94710A;  /* bruin */
+  --f-rs: #275937;  /* donkergroen */
+  --f-rc: #5C6100;  /* mosgroen (donker) */
+
+  /* ---------------------------------------------------------------- grafieken (Chart.js) */
+  --grafiek-1: #E17000;  --grafiek-2: #42145F;  --grafiek-3: #A90061;  --grafiek-4: #94710A;  --grafiek-5: #275937;
+  --grafiek-6: #673327;  --grafiek-7: #CA005D;  --grafiek-8: #777C00;  --grafiek-9: #F092CD;  --grafiek-10: #76D2B6;
+  --grafiek-eenkleur: #E17000;      /* balken zonder statuswaarden, tijdreeksen, radar 'Huidig' */
+  --grafiek-doel: #8c8c8c;          /* radar 'Doel' (gestippeld) */
+  --grafiek-doel-balk: #d9d9d9;     /* staafgrafiek 'Doel' */
+  --grafiek-onbekend: #999999;      /* terugvalkleur voor een onbekende reeks (in de app: "#999") */
+  --grafiek-groen-tinten: #39870C, #6BAA3F, #275937;
+  --grafiek-geel-tinten: #FFB612, #F9D35A, #D99400, #FFCB4D;
+  --grafiek-rood-tinten: #D52B1E, #E7766D, #A31F15;
+  --grafiek-as-tekst: #333333;
+  --grafiek-raster: rgba(0, 0, 0, .06);
+
+  /* ---------------------------------------------------------------- typografie */
+  --font: "RO Sans", "Segoe UI", Calibri, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-basis: 17px;          /* lettergrootte van body. LET OP: rem rekent vanaf <html> = 16px,
+                                  dus 1rem = 16px, ook al is de bodytekst 17px. */
+
+  /* groottes in rem (1rem = 16px); tussen haakjes de werkelijke pixels */
+  --fs-h1: 2.1rem;             /* 33,6px · 700 */
+  --fs-h2: 1.35rem;            /* 21,6px · 700 (browserstandaard voor h2) */
+  --fs-h3: 1.05rem;            /* 16,8px · 700; in de zijkolom 1.15rem (18,4px) */
+  --fs-merk-titel: 1.35rem;    /* 21,6px · appnaam naast het lint, 700 */
+  --fs-kpi: 1.9rem;            /* 30,4px · kerncijfer, 700, tabular-nums */
+  --fs-groot: 1.1rem;          /* 17,6px · menubalk, primaire knop, voettekst in de app (700).
+                                  Dit is NET TE KLEIN voor 'grote tekst' (≥ 18,66px vet). */
+  --fs-op-merk: 1.1875rem;     /* 19px · gebruik dit voor witte tekst op --merk: haalt dan WCAG AA grote tekst */
+  --fs-normaal: 1rem;          /* 16px */
+  --fs-knop: .95rem;           /* 15,2px · secundaire knop, 700 */
+  --fs-tabel: .9rem;           /* 14,4px */
+  --fs-klein: .85rem;          /* 13,6px · .klein, datums, chips */
+  --fs-hint: .82rem;           /* 13,1px · hint onder formuliervelden, veldlabels in compacte formulieren */
+  --fs-mini: .75rem;           /* 12px · statuspil, heatmap-tekst */
+  --fs-label: .72rem;          /* 11,5px · categorielabel, HOOFDLETTERS, letter-spacing .04em */
+
+  --fw-normaal: 400;
+  --fw-half: 600;              /* veldlabels, tabelkoppen, chips, statuspillen */
+  --fw-vet: 700;               /* koppen, knoppen, menubalk, kerncijfers */
+
+  --lh-basis: 1.55;
+  --lh-kop: 1.25;
+  --lh-merk: 1.15;
+  --lh-compact: 1.2;
+
+  /* ---------------------------------------------------------------- ruimte */
+  --ruimte-1: .25rem;
+  --ruimte-2: .5rem;
+  --ruimte-3: .75rem;
+  --ruimte-4: 1rem;
+  --ruimte-5: 1.25rem;         /* binnenmarge kaart */
+  --ruimte-6: 1.5rem;
+  --ruimte-7: 2rem;            /* boven main, binnenmarge rapport */
+  --ruimte-8: 2.5rem;          /* voettekst boven, lege kaart */
+  --ruimte-9: 3rem;            /* afstand tot voettekst */
+
+  --container: 1180px;         /* max. breedte .wrap */
+  --goot: 16px;                /* zijmarge .wrap, ook op mobiel */
+  --zijkolom: 300px;
+
+  /* ---------------------------------------------------------------- vormen */
+  --radius: 0;                 /* ALLES vierkant: wordt afgedwongen met border-radius: 0 !important */
+  --schaduw: none;             /* geen schaduwen */
+  --rand-dun: 1px;
+  --rand-knop: 2px;            /* knoppen en chips */
+  --accentstreep: 4px;         /* streep boven kerncijfers / vastgezet bericht, onder actief menu-item */
+  --meldingstreep: 6px;        /* linkerrand van meldingen */
+  --focusring: 3px solid var(--merk);
+
+  /* ---------------------------------------------------------------- kop */
+  --lint-breedte: 44px;   --lint-hoogte: 84px;   --kop-hoogte: 104px;
+  --lint-breedte-mobiel: 34px; --lint-hoogte-mobiel: 64px; --kop-hoogte-mobiel: 78px;
+
+  /* ---------------------------------------------------------------- breakpoints
+     Let op: CSS-variabelen werken NIET in @media. Gebruik deze waarden letterlijk,
+     dit is de referentie. */
+  --bp-mobiel: 600px;          /* kop/menubalk compact */
+  --bp-voettekst: 700px;       /* voettekst één kolom */
+  --bp-kolommen: 860px;        /* zijkolom onder de inhoud */
+  --bp-tablet: 900px;          /* twee kolommen → één, heatmap 6 → 3 */
+  --bp-smal: 520px;            /* heatmap 3 → 2 */
+}
+
+/* ---------------------------------------------------------------- donkere modus */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --merk: #E17000; --merk-donker: #E17000; --merk-hover: #F08A24; --merk-diep: #E17000;
+    --link: #F6A85A;             /* 9,33:1 op --bg */
+    --merk-licht: #3a2410; --merk-rand: #6b3f12;
+    --bg: #161412; --vlak: #221f1c; --kaart: #1d1a17;
+    --tekst: #ece7e2; --zacht: #b0a79e; --rand: #3a3530; --grijs: #3a3530;
+    --ok-bg: #1d2e15; --ok-tekst: #b6dca0;
+    --fout-bg: #3a1714; --fout-tekst: #f5c0ba;
+    --info-tekst: #f8c99a;
+    --waarschuwing-bg: #3a2a0c; --waarschuwing-tekst: #fcd58a;
+    --st-open-bg: #3a1414; --st-open-tekst: #fecaca;
+    --st-uitvoering-bg: #3a2a0c; --st-uitvoering-tekst: #fcd58a;
+    --grafiek-as-tekst: #d6cfc8;
+    --grafiek-raster: rgba(255, 255, 255, .08);
+  }
+}
+
+/* ---------------------------------------------------------------- afdrukken */
+@media print {
+  :root { --bg: #fff; --kaart: #fff; --tekst: #000; --rand: #ccc; }
+}
+
+/* ---------------------------------------------------------------- basis die bij de tokens hoort */
+*, *::before, *::after { box-sizing: border-box; border-radius: 0 !important; }
+body { margin: 0; background: var(--bg); color: var(--tekst); font: var(--font-basis)/var(--lh-basis) var(--font); }
+h1, h2, h3 { line-height: var(--lh-kop); margin: 0 0 var(--ruimte-2); }
+h1 { font-size: var(--fs-h1); font-weight: var(--fw-vet); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link); text-decoration: underline; }
+:focus-visible { outline: var(--focusring) !important; outline-offset: 2px; }
