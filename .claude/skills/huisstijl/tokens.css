@@ -1,7 +1,7 @@
 /* =============================================================================
    Huisstijl – design tokens
    Bron: app/static/style.css, app/static/grafieken.js, app/static/nist.js en
-   app/nist.py van de Cyberweerbaarheid Monitor (stand: commit ec9ad27).
+   app/nist.py van de Cyberweerbaarheid Monitor (stand na de contrastverbeteringen van 30 nov 2026).
 
    Opbouw naar voorbeeld van de Rijkshuisstijl (wit kopvlak met verticaal lint,
    gekleurde menubalk, strakke vormen), met oranje #E17000 in plaats van blauw.
@@ -18,7 +18,8 @@
   --merk-diep: #E17000;       /* achtergrond voettekst */
   --merk-licht: #FDF0E3;      /* lichte tint: vastgezet bericht, labels, hover in tabellen en chips */
   --merk-rand: #F2C796;       /* lichte rand in merkkleur (gereserveerd) */
-  --link: #B35900;            /* tekstlinks: donkerder oranje, 4,83:1 op wit */
+  --link: #A85400;            /* tekstlinks: 5,34:1 op wit, 4,81:1 op --vlak, 4,77:1 op --merk-licht */
+  --link-op-licht: var(--link); /* links in lichtoranje vlakken (+ onderstreping) */
 
   /* ---------------------------------------------------------------- neutraal */
   --bg: #ffffff;              /* paginaachtergrond */
@@ -39,7 +40,7 @@
   --kop: var(--merk-donker);
 
   /* ---------------------------------------------------------------- meldingen en feedback */
-  --gevaar: #c0392b;          /* gevaarlijke acties (verwijderen), 5,44:1 op wit */
+  --gevaar: #c0392b;          /* gevaarlijke acties (verwijderen), 5,44:1 op wit; donker: #F47C70 */
   --ok-bg: #e5f1dd;    --ok-tekst: #275937;    /* 6,99:1 */
   --fout-bg: #fbe5e3;  --fout-tekst: #8b1a12;  /* 7,73:1 */
   --info-bg: var(--merk-licht); --info-tekst: #1a1a1a;
@@ -48,12 +49,13 @@
   /* ---------------------------------------------------------------- statuskleuren (Rijkshuisstijl) */
   --groen: #39870C;           /* op/boven doel, gereed. Wit erop: 4,52:1 */
   --oranje: #FFB612;          /* max. 1 onder doel, in uitvoering (donkergeel). Alleen DONKERE tekst erop (9,91:1) */
-  --rood: #D52B1E;            /* > 1 onder doel, te laat, open. Wit erop: 5,01:1 */
+  --rood: #D52B1E;            /* > 1 onder doel, te laat, open (VLAKKEN). Wit erop: 5,01:1 */
+  --rood-tekst: #D52B1E;      /* rood als TEKSTkleur: 5,01:1 op wit, 4,51:1 op --vlak; donker: #F47C70 */
   --rood-diep: #8B1A12;       /* 'Kritiek' in grafieken */
   --grijs: #d9d9d9;           /* niet beoordeeld */
   --st-open-bg: #fde8e8;          --st-open-tekst: #9b1c1c;          /* 6,94:1 */
   --st-uitvoering-bg: #fef3c7;    --st-uitvoering-tekst: #92400e;    /* 6,37:1 */
-  --prio-middel: #b45309;         /* prioriteit 'Middel', 5,02:1 */
+  --prio-middel: #b45309;         /* prioriteit 'Middel', 5,02:1; donker: #F5A54A */
 
   /* ---------------------------------------------------------------- categoriekleuren (Rijkshuisstijl, zonder blauw) */
   /* functielabels NIST; wit erop haalt overal ≥ 4,5:1 */
@@ -89,9 +91,9 @@
   --fs-h3: 1.05rem;            /* 16,8px · 700; in de zijkolom 1.15rem (18,4px) */
   --fs-merk-titel: 1.35rem;    /* 21,6px · appnaam naast het lint, 700 */
   --fs-kpi: 1.9rem;            /* 30,4px · kerncijfer, 700, tabular-nums */
-  --fs-groot: 1.1rem;          /* 17,6px · menubalk, primaire knop, voettekst in de app (700).
-                                  Dit is NET TE KLEIN voor 'grote tekst' (≥ 18,66px vet). */
-  --fs-op-merk: 1.1875rem;     /* 19px · gebruik dit voor witte tekst op --merk: haalt dan WCAG AA grote tekst */
+  --fs-groot: 1.1rem;          /* 17,6px · nadrukkelijke tekst op een LICHTE achtergrond. NIET voor wit op oranje */
+  --fs-op-merk: 1.1875rem;     /* 19px · menubalk (ook mobiel), primaire knop, voettekst, skip-link: alle witte
+                                  tekst op --merk. Vanaf 18,66px vet telt tekst als 'groot' (WCAG) → 3:1 volstaat */
   --fs-normaal: 1rem;          /* 16px */
   --fs-knop: .95rem;           /* 15,2px · secundaire knop, 700 */
   --fs-tabel: .9rem;           /* 14,4px */
@@ -150,8 +152,11 @@
 /* ---------------------------------------------------------------- donkere modus */
 @media (prefers-color-scheme: dark) {
   :root {
-    --merk: #E17000; --merk-donker: #E17000; --merk-hover: #F08A24; --merk-diep: #E17000;
-    --link: #F6A85A;             /* 9,33:1 op --bg */
+    --merk: #E17000; --merk-donker: #E17000; --merk-diep: #E17000;
+    --merk-hover: #C86400;       /* NIET lichter maken: wit op #F08A24 is maar 2,51:1 */
+    --link: #F6A85A;             /* 9,33:1 op --bg, 8,33:1 op --vlak */
+    --gevaar: #F47C70; --rood-tekst: #F47C70; /* ≥ 6,2:1 op donkere vlakken */
+    --prio-middel: #F5A54A;      /* ≥ 8:1 */
     --merk-licht: #3a2410; --merk-rand: #6b3f12;
     --bg: #161412; --vlak: #221f1c; --kaart: #1d1a17;
     --tekst: #ece7e2; --zacht: #b0a79e; --rand: #3a3530; --grijs: #3a3530;

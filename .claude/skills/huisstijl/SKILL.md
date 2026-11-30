@@ -28,13 +28,17 @@ Lees beide bestanden voordat je begint. Ze staan in dezelfde map als dit bestand
    letterlijke waarden uit de `--bp-*`-tokens.
 3. **Vierkant en vlak.** Geen afgeronde hoeken (`border-radius: 0`) en geen schaduwen. Verwijder bestaande
    `border-radius` en `box-shadow`, of zet ze op `var(--radius)` en `var(--schaduw)`.
-4. **Witte tekst op `--merk` (#E17000) alleen groot én vet**: `--fs-op-merk` (1.1875rem = 19px) met `--fw-vet`.
-   Het contrast is 3,22:1, dus voldoende voor grote tekst (≥ 18,66px vet) maar niet voor gewone tekst.
-   Let op: `rem` rekent vanaf `<html>` (16px), niet vanaf de body (17px). De app zelf gebruikt hier nog
-   `--fs-groot` (1.1rem = 17,6px), en dat is net te klein. Neem in nieuwe projecten `--fs-op-merk`.
-   Kleine tekst op oranje wordt `--tekst-donker-op-merk`.
-5. **Tekstlinks in `--link`** (#B35900), niet in `--merk`. Oranje vlakken en strepen gebruiken `--merk`.
-6. **Gebruik nooit het logo of wapen van de Rijksoverheid**, en geen namen of teksten die de indruk wekken
+4. **Witte tekst op `--merk` (#E17000) alleen groot én vet**: `--fs-op-merk` (1.1875rem = 19px) met `--fw-vet`,
+   ook op mobiel. Het contrast is 3,22:1, dus voldoende voor grote tekst (≥ 18,66px vet) maar niet voor
+   gewone tekst. Let op: `rem` rekent vanaf `<html>` (16px), niet vanaf de body (17px): 1.1rem is 17,6px
+   en telt dus niet als groot. Kleine tekst op oranje wordt `--tekst-donker-op-merk`.
+5. **Tekstlinks in `--link`** (#A85400), niet in `--merk`. Ook klikbare tekst zoals `<summary>` gebruikt
+   `--link`. Oranje vlakken en strepen gebruiken `--merk`.
+6. **Rood als tekst = `--rood-tekst`, rood als vlak = `--rood`.** In de donkere modus is de tekstvariant
+   lichter. Hetzelfde geldt voor `--gevaar` en `--prio-middel`, die in de donkere modus eigen waarden hebben.
+7. **Definieer donkere-moduswaarden ná de lichte definitie** van dezelfde token. Een gewone `:root`-regel
+   die later in de stylesheet staat, overschrijft anders de `@media (prefers-color-scheme: dark)`-waarde.
+8. **Gebruik nooit het logo of wapen van de Rijksoverheid**, en geen namen of teksten die de indruk wekken
    dat het om een officiële overheidssite gaat. Het lint krijgt een eigen icoon en de eigen projectnaam.
 
 ## Werkwijze
@@ -147,10 +151,11 @@ Referentiewaarden van de tokens (lichte modus):
 |---|---|---|
 | `--tekst` op `--bg` | 17,40 | alles |
 | `--zacht` op `--bg` / op `--vlak` | 6,69 / 6,03 | alles |
-| `--link` op `--bg` | 4,83 | alles |
-| `--link` op `--merk-licht` | **4,31** | **alleen grote tekst**: zet links in lichtoranje vlakken op `--tekst` + onderstreping |
-| `--tekst-op-merk` op `--merk` | **3,22** | **alleen grote vette tekst ≥ 18,66px** → `--fs-op-merk` (19px) + `--fw-vet`. De app gebruikt 17,6px: net te klein |
+| `--link` op `--bg` / `--vlak` / `--merk-licht` | 5,34 / 4,81 / 4,77 | alles |
+| `--merk` als tekstkleur op `--bg` | **3,22** | **nooit voor tekst**: alleen vlakken, strepen, focusring (UI ≥ 3:1) |
+| `--tekst-op-merk` op `--merk` | **3,22** | **alleen grote vette tekst ≥ 18,66px** → `--fs-op-merk` (19px) + `--fw-vet` |
 | `--tekst-op-merk` op `--merk-hover` | 3,98 | alleen grote tekst |
+| `--rood-tekst` op `--bg` / `--vlak` | 5,01 / 4,51 | alles (krap op `--vlak`) |
 | `--tekst-donker-op-merk` op `--merk` | 5,40 | alles (bv. actieve chip) |
 | `--tekst` op `--merk-licht` | 15,54 | alles |
 | `--ok-tekst` op `--ok-bg` | 6,99 | alles |
@@ -165,7 +170,50 @@ Referentiewaarden van de tokens (lichte modus):
 | `--veld-rand` op `--bg` | 3,36 | UI-component (≥ 3:1) ✓ |
 | `--rand` op `--bg` | 1,41 | alleen decoratief, nooit als enige begrenzing van een invoerveld |
 
-Donkere modus: `--tekst` 14,96, `--link` 9,33, `--zacht` 7,76 op `--bg`.
+Donkere modus: `--tekst` 14,96, `--link` 9,33, `--zacht` 7,76, `--rood-tekst`/`--gevaar` 6,97 en
+`--prio-middel` 9,07 op `--bg`. Wit op `--merk-hover` blijft 3,98, want `--merk-hover` is in beide modi
+#C86400. Een lichtere hoverkleur (#F08A24) gaf 2,51:1.
+
+#### Automatisch alle tekst op een pagina controleren
+Een tabel met tokenparen mist combinaties die pas ontstaan door de cascade, zoals een link in een grijs vlak
+of een vaste kleur in de donkere modus. Controleer daarom de **gerenderde** pagina's met Playwright:
+loop elk zichtbaar tekstelement langs, bepaal de werkelijke achtergrond en toets tegen 4,5:1 of 3:1,
+afhankelijk van grootte en gewicht. Draai dit voor de lichte modus, de donkere modus (`colorScheme: "dark"`)
+en mobiel (390px), en ingelogd én als bezoeker.
+
+```js
+// node contrast.js  (vereist: npm i playwright, of een vooraf geïnstalleerde Playwright)
+const { chromium } = require("playwright");
+const CHECK = () => {
+  const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(",").map(Number); return { r: p[0], g: p[1], b: p[2], a: p[3] ?? 1 }; };
+  const lum = ({ r, g, b }) => { const f = (c) => ((c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4); return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); };
+  const achtergrond = (el) => { for (let e = el; e; e = e.parentElement) { const c = parse(getComputedStyle(e).backgroundColor); if (c && c.a > 0.5) return c; } return { r: 255, g: 255, b: 255 }; };
+  const fouten = [];
+  for (const el of document.querySelectorAll("body *")) {
+    if (![...el.childNodes].some((k) => k.nodeType === 3 && k.textContent.trim())) continue;
+    const st = getComputedStyle(el), r = el.getBoundingClientRect();
+    if (st.visibility === "hidden" || r.width === 0 || r.left < -1000 || +st.opacity < 1) continue;
+    const l1 = lum(parse(st.color)), l2 = lum(achtergrond(el)), cr = (Math.max(l1, l2) + .05) / (Math.min(l1, l2) + .05);
+    const px = parseFloat(st.fontSize), groot = px >= 24 || (px >= 18.66 && +st.fontWeight >= 700);
+    if (cr < (groot ? 3 : 4.5)) fouten.push(`${cr.toFixed(2)} | ${px}px ${st.fontWeight} | ${st.color} | <${el.tagName.toLowerCase()} class="${el.className}"> ${el.textContent.trim().slice(0, 40)}`);
+  }
+  return fouten;
+};
+(async () => {
+  const browser = await chromium.launch();
+  for (const colorScheme of ["light", "dark"]) {
+    const page = await browser.newPage({ colorScheme });
+    for (const url of ["http://127.0.0.1:5000/" /* , … alle belangrijke pagina's */]) {
+      await page.goto(url);
+      for (const f of await page.evaluate(CHECK)) console.log(`[${colorScheme}] ${url}: ${f}`);
+    }
+  }
+  await browser.close();
+})();
+```
+
+Het doel is **0 meldingen**. Hoverstatussen ziet het script niet, dus reken die apart na
+(bv. wit op `--merk-hover`, links in een tabelrij bij hover).
 
 ### 3. Visuele controle
 - Bekijk de belangrijkste pagina's op desktop (1280px) en mobiel (390px). Controleer dat het lint links

@@ -9,9 +9,10 @@ Algemene kenmerken:
 - **Vierkant en vlak.** Geen afgeronde hoeken, geen schaduwen. Diepte komt van grijze vlakken (`--vlak`)
   en oranje accentstrepen (`--accentstreep`).
 - **Oranje (`--merk`) is voor vlakken en strepen**, niet voor lopende tekst. Tekstlinks gebruiken `--link`.
-- **Witte tekst op oranje is altijd groot én vet**: `--fs-op-merk` (1.1875rem = 19px) met `font-weight: 700`.
-  De app gebruikt hier nog `--fs-groot` (1.1rem = 17,6px). Dat is net onder de WCAG-grens van 18,66px,
-  dus gebruik in nieuw werk `--fs-op-merk`.
+- **Witte tekst op oranje is altijd groot én vet**: `--fs-op-merk` (1.1875rem = 19px) met `font-weight: 700`,
+  ook op mobiel. Kleine tekst op oranje (actieve chip, bestandsicoon) wordt `--tekst-donker-op-merk`.
+- **Rood als tekstkleur** gebruikt `--rood-tekst`, rood als vlak gebruikt `--rood`. In de donkere modus
+  verschillen die twee.
 - Links in lijsten en "lees verder"-links krijgen een `›` ervoor; terug-links een `‹`.
 
 ---
@@ -69,7 +70,8 @@ Rijksoverheid.
 .nav a.actief { background: var(--merk-hover); box-shadow: inset 0 calc(-1 * var(--accentstreep)) 0 var(--tekst-op-merk); }
 .linkknop { background: none; border: 0; cursor: pointer; }
 
-.skip { position: absolute; left: -9999px; top: 0; background: var(--merk); color: var(--tekst-op-merk); padding: .5rem 1rem; z-index: 10; }
+.skip { position: absolute; left: -9999px; top: 0; background: var(--merk); color: var(--tekst-op-merk);
+        font-size: var(--fs-op-merk); font-weight: var(--fw-vet); padding: .5rem 1rem; z-index: 10; }
 .skip:focus { left: 1rem; }
 main.wrap { padding-top: var(--ruimte-7); padding-bottom: var(--ruimte-4); }
 .wrap { max-width: var(--container); margin: 0 auto; padding: 0 var(--goot); }
@@ -80,13 +82,13 @@ main.wrap { padding-top: var(--ruimte-7); padding-bottom: var(--ruimte-4); }
   .lint { width: var(--lint-breedte-mobiel); height: var(--lint-hoogte-mobiel); padding-bottom: 6px; }
   .merknaam { padding-top: 14px; }
   .merk-titel { font-size: 1.1rem; }
-  .nav a, .linkknop { padding: .65rem .7rem; font-size: .95rem; }
+  .nav a, .linkknop { padding: .6rem .55rem; }      /* tekstgrootte blijft --fs-op-merk */
 }
 ```
 
 Regels:
-- De app gebruikt in de menubalk 1.1rem (17,6px). Hier staat `--fs-op-merk` (19px), zodat de witte tekst
-  op oranje aan WCAG AA voldoet.
+- De menutekst blijft op mobiel 19px (alleen de padding wordt kleiner). Op een smal scherm loopt het menu
+  daardoor over twee regels, en dat is de bedoeling.
 - Het actieve menu-item heeft een donkerder vlak (`--merk-hover`) en een witte streep van 4px onderaan.
 - Inloggen en uitloggen staan rechts in de menubalk.
 - Neem altijd de link "Naar de inhoud" op als eerste element in `<body>`.
@@ -122,7 +124,7 @@ Een volledig oranje vlak met drie kolommen (2fr 1fr 1fr), op mobiel één kolom.
 .voettekst a:hover { color: var(--tekst-op-merk); text-decoration: underline; }
 .voettekst a::before { content: "› "; }
 .voet-onder { border-top: var(--rand-dun) solid var(--wit-transparant); margin-top: var(--ruimte-7); padding-top: var(--ruimte-4);
-              font-weight: var(--fw-vet); display: flex; justify-content: space-between; gap: var(--ruimte-4); flex-wrap: wrap; }
+              font-size: var(--fs-op-merk); font-weight: var(--fw-vet); display: flex; justify-content: space-between; gap: var(--ruimte-4); flex-wrap: wrap; }
 @media (max-width: 700px) { .voet-kolommen { grid-template-columns: 1fr; gap: var(--ruimte-5); } }
 ```
 
@@ -241,7 +243,7 @@ fieldset.keuze legend { font-weight: var(--fw-half); padding: 0 .4rem; }
 .kpi-van { font-size: 1rem; color: var(--zacht); font-weight: 500; }
 .kpi-label { color: var(--zacht); font-size: var(--fs-tabel); }
 .kpi-alarm { border-top-color: var(--rood); }
-.kpi-alarm .kpi-waarde { color: var(--rood); }
+.kpi-alarm .kpi-waarde { color: var(--rood-tekst); }
 
 /* uitgelicht (vastgezet) item */
 .bericht { border: 0; border-bottom: var(--rand-dun) solid var(--rand); padding: var(--ruimte-5) 0; }
@@ -249,6 +251,7 @@ fieldset.keuze legend { font-weight: var(--fw-half); padding: 0 .4rem; }
 
 /* informatieblok ("Wat doen wij hieraan?") */
 .info { border-left: var(--accentstreep) solid var(--merk); }
+details.bewerk summary { cursor: pointer; color: var(--link); font-size: var(--fs-tabel); }   /* niet --merk: 3,22:1 */
 
 @media (max-width: 860px) { .kolommen { grid-template-columns: 1fr; } }
 ```
@@ -310,7 +313,12 @@ uitgelijnd met tabular-nums. Een rij die te laat is, krijgt een rode streep link
 .st-in-uitvoering { background: var(--st-uitvoering-bg); color: var(--st-uitvoering-tekst); }
 .st-gereed { background: var(--ok-bg); color: var(--ok-tekst); }
 .st-te-laat { background: var(--rood); color: var(--tekst-op-merk); }
-.prio-hoog { color: var(--rood); } .prio-middel { color: var(--prio-middel); } .prio-laag { color: var(--zacht); }
+.prio-hoog { color: var(--rood-tekst); } .prio-middel { color: var(--prio-middel); } .prio-laag { color: var(--zacht); }
+
+/* bestandsicoon bij bewijsstukken: kleine tekst → donker op oranje, wit op grijs */
+.bewijs-icoon { font-size: .62rem; font-weight: var(--fw-vet); padding: .1rem .3rem; min-width: 2.4rem; text-align: center;
+                background: var(--merk); color: var(--tekst-donker-op-merk); }
+.bewijs-icoon.link { background: var(--zacht); color: var(--bg); }
 ```
 
 ---
@@ -364,8 +372,14 @@ a:hover { color: var(--link); text-decoration: underline; }
 .klein { color: var(--zacht); font-size: var(--fs-klein); }
 ```
 
-Aandachtspunt: `--link` op `--merk-licht` haalt 4,31:1, net onder AA. Zet tekstlinks in een lichtoranje
-vlak (zoals een vastgezet bericht) daarom op `--tekst` met onderstreping, of in een donkerdere linkkleur.
+Links in een lichtoranje of grijs vlak worden extra onderstreept, zodat ze ook zonder kleur herkenbaar
+zijn. `--link` haalt daar 4,77:1 en 4,81:1. Koppen die als link dienen, blijven `--tekst`:
+```css
+.bericht.vastgezet a:not(.knop), .melding.info a, .tabel tbody tr:hover a:not(.knop) {
+  color: var(--link-op-licht); text-decoration: underline;
+}
+.bericht.vastgezet h2 a:not(.knop) { color: var(--tekst); text-decoration: none; }  /* specificiteit hoger dan de regel erboven */
+```
 
 ---
 
