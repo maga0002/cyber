@@ -1,0 +1,10 @@
+{
+  "extraKnownMarketplaces": {
+    "cyber": {
+      "source": { "source": "github", "repo": "maga0002/cyber" }
+    }
+  },
+  "enabledPlugins": {
+    "huisstijl@cyber": true
+  }
+}
