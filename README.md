@@ -11,7 +11,9 @@ Bezoekers kunnen alles lezen; alleen ingelogde beheerders kunnen plaatsen, impor
 
 ## Huisstijl als Claude-skill
 
-De huisstijl van deze app staat als herbruikbare skill in `plugins/huisstijl/` (design tokens, componenten en een WCAG AA-contrastcontrole). Deze repository is ook een Claude Code-pluginmarketplace, zodat je de skill op elk apparaat met één commando installeert.
+De huisstijl staat als **Design System** in claude.ai: [Huisstijl Cyberweerbaarheid](https://claude.ai/artifact/Luk2mAUfEN9RFBDekfgqpZ). Dat is de enige bron, en die is in alle Claude-apps beschikbaar. Het artifact is privé; deel het via het menu Delen op die pagina als anderen het moeten kunnen openen.
+
+Voor Claude Code is er daarnaast de skill in `plugins/huisstijl/`. Die leest eerst het Design System en valt alleen terug op de eigen kopie (`tokens.css`, `componenten.md`) als dat niet lukt. Deze repository is ook een Claude Code-pluginmarketplace, zodat je de skill op elk apparaat met één commando installeert.
 
 **Claude Code** (op elk apparaat één keer):
 
@@ -22,7 +24,7 @@ De huisstijl van deze app staat als herbruikbare skill in `plugins/huisstijl/` (
 
 Bijwerken na een wijziging aan de skill: `/plugin marketplace update cyber`, daarna Claude Code herstarten.
 
-**Claude-apps** (claude.ai, desktop, mobiel): pak de map `plugins/huisstijl/skills/huisstijl/` in als zip en upload die bij *Instellingen → Mogelijkheden → Skills*. Daarna is de skill in alle Claude-apps onder je account beschikbaar.
+**Claude-apps** (claude.ai, desktop, mobiel): niets te installeren. Het Design System staat al in je account; zeg bijvoorbeeld "gebruik mijn design system Huisstijl Cyberweerbaarheid".
 
 ## Snel starten op je eigen computer
 

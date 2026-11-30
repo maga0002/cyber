@@ -1,6 +1,8 @@
 {
   "name": "cyber",
-  "owner": { "name": "maga0002" },
+  "owner": {
+    "name": "maga0002"
+  },
   "metadata": {
     "description": "Eigen Claude Code-plugins van maga0002"
   },
@@ -9,7 +11,7 @@
       "name": "huisstijl",
       "source": "./plugins/huisstijl",
       "description": "Oranje huisstijl (design tokens, componenten, WCAG AA-contrastcontrole) om toe te passen op webprojecten.",
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ]
 }
